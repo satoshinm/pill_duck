@@ -91,7 +91,7 @@ static uint32_t report_index = 0;
 // Section of flash memory for storing the user payload data - this should match the
 // size defined in the .ld linker script file. Points directly to flash, see below for writing.
 __attribute__((__section__(".user_data"))) const struct composite_report
-	user_data[sizeof(struct composite_report) / (128 - 8) * 1024];
+	user_data[(128 - 8) * 1024 / sizeof(struct composite_report)];
 
 
 // RAM to temporarily store composite reports when converting, before writing to flash above
